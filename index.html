@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>New Fashion Man - New Egypt</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#111;color:#fff}
+header{background:#000;padding:14px;text-align:center;position:sticky;top:0;z-index:10;border-bottom:3px solid #ff7a00}
+header h1{margin:0;color:#ff7a00;font-size:28px}header p{margin:2px;color:#ccc}
+.topbar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+button{background:#ff7a00;color:#fff;border:0;padding:10px 16px;border-radius:10px;font-weight:700;cursor:pointer}
+button.sec{background:#333}button.white{background:#fff;color:#111}
+main{max-width:900px;margin:auto;padding:14px}
+.card{background:#1e1e1e;border-radius:14px;padding:14px;margin:10px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:600px){.grid{grid-template-columns:1fr}}
+input,select,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid #444;background:#222;color:#fff;margin:6px 0}
+.badge{background:#ff7a00;padding:4px 10px;border-radius:20px;font-size:12px}
+.small{color:#bbb;font-size:13px}.price{color:#ff7a00;font-size:22px;font-weight:800}
+.hidden{display:none}.shop{border:1px solid #333}
+.assist{position:fixed;left:14px;bottom:14px;width:56px;height:56px;border-radius:50%;background:#ff7a00;font-size:26px;z-index:99}
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#fff;color:#111;padding:10px 16px;border-radius:10px;font-weight:700;z-index:100}
+</style>
+</head>
+<body>
+<header>
+<h1>New Fashion Man</h1><p>New Egypt</p><p class="small">Egypt - New Egypt</p>
+<div class="topbar">
+<button onclick="show('home')">الرئيسية</button>
+<button onclick="show('order')">اطلب دلوقتي</button>
+<button onclick="show('location')">حدد مكانك</button>
+<button onclick="show('register')">تسجيل مصنع / تاجر / محل</button>
+<button onclick="show('admin')">لوحة المدير</button>
+</div>
+</header>
+<main>
+<div id="home">
+<div class="card"><b>🔥 نشاط دلوقتي - شغال 24 ساعة</b><p>تجار جملة متاحين: <b id="c1">14</b> | مصانع متاحة: <b>8</b> | عروض شغالة: <b>23</b> | طلبات اليوم: <b>37</b></p><p class="small">الأرقام دي للعرض وبتتغير لوحدها طول اليوم</p></div>
+<div class="card"><b>عروض شغالة دلوقتي</b><p>بنطلون جينز شبابي - 5 ألوان - مقاسات 34-44</p><p class="price">سعر واحد ثابت - اطلب وشوف</p><button onclick="show('order')">اطلب دلوقتي</button> <button class="sec" onclick="show('sizes')">جدول المقاسات</button></div>
+<div class="grid" id="products"></div>
+<div class="card"><b>سياسة الاسترجاع والاستبدال</b><p>لو المقاس مش مظبوط، ليك استبدال خلال 7 أيام من الاستلام. المنتج لازم يكون بحالته الأصلية ومن غير استخدام. الاسترجاع على حساب العميل لو المقاس غلط منه، وعلى حسابنا لو الغلط من عندنا.</p></div>
+<div class="card"><b>الشحن - البريد المصري</b><p>القاهرة / الجيزة / القليوبية: من 55 جنيه - 2-4 أيام<br>الدلتا: من 65 جنيه - 3-5 أيام<br>الإسكندرية: من 70 جنيه<br>الصعيد: من 80 جنيه<br>البحر الأحمر / سيناء: من 90 جنيه</p><p class="small">الأسعار تقريبية حسب وزن الطرد، والسعر النهائي يتأكد من البريد المصري.</p></div>
+<div class="card"><b>طرق الدفع</b><p>الدفع عند الاستلام (كاش)<br>فودافون كاش: 01145747357<br>انستا باي Instapay: 01145747357</p></div>
+</div>
+
+<div id="location" class="hidden">
+<div class="card"><h3>حدد مكانك - إجباري قبل الطلب</h3>
+<p>Egypt</p>
+<label>محافظتك</label><select id="gov"><option>الغربية</option><option>القاهرة</option><option>الجيزة</option><option>الدقهلية</option><option>الإسكندرية</option><option>الشرقية</option></select>
+<label>مدينتك</label><select id="city"><option>مدينة المحلة الكبرى</option><option>طنطا</option><option>القاهرة</option><option>الجيزة</option></select>
+<label>منطقتك / عنوانك</label><input id="addr" placeholder="اكتب منطقتك وعنوانك">
+<button onclick="saveLoc()">حفظ مكاني واظهرلي محلات مدينتي</button>
+<p id="locMsg" class="small"></p></div>
+<div class="card"><h3>محلات في مدينتك</h3><p id="shops">حدد مكانك الأول عشان تظهرلك محلات مدينتك بس، مترتبة من الأقرب للأبعد.</p></div>
+</div>
+
+<div id="order" class="hidden">
+<div class="card"><h3>اطلب دلوقتي</h3>
+<label>اسمك</label><input id="cname" placeholder="اسمك">
+<label>موبايلك</label><input id="cmob" placeholder="01xxxxxxxxx">
+<label>اختر المنتج</label><select id="prod"><option>بنطلون جينز شبابي - أسود - مقاس 34</option><option>بنطلون جينز شبابي - رمادي - مقاس 36</option><option>هودي ميلتون - كحلي - مقاس 40</option></select>
+<p>الناشر: <b>مصنع X-Man</b> - محافظة الغربية بس (من غير عنوان تفصيلي)</p>
+<label>طريقة الاستلام</label><select id="ship"><option>شحن لحد البيت - البريد المصري</option><option>استلم من أقرب محل ليك</option></select>
+<label>طريقة الدفع</label><select id="pay"><option>الدفع عند الاستلام (كاش)</option><option>فودافون كاش - 01145747357</option><option>انستا باي - 01145747357</option></select>
+<div id="shot" class="hidden"><label>ارفع سكرين شوت التحويل</label><input type="file"><label>رقمك اللي حولت منه</label><input placeholder="01xxxxxxxxx"></div>
+<button onclick="doOrder()">تأكيد الطلب</button><p id="orderMsg"></p></div>
+</div>
+
+<div id="sizes" class="hidden"><div class="card"><h3>جدول المقاسات</h3><p>30-40 / 40-50 / 34-44<br>لو بين مقاسين اختار الأكبر.</p><button onclick="show('home')">رجوع</button></div></div>
+
+<div id="register" class="hidden">
+<div class="card"><h3>تسجيل مصنع / تاجر جملة / محل</h3>
+<p class="small">البيانات دي للمدير بس، مش بتظهر لحد تاني. قدام الناس محافظة بس.</p>
+<label>نوع الحساب</label><select id="role"><option>مصنع</option><option>تاجر جملة</option><option>محل قطاعي</option></select>
+<label>اسمك</label><input placeholder="اسمك بالكامل">
+<label>اسم المصنع / المحل / المتجر</label><input id="bname" placeholder="مثلا مصنع X-Man">
+<label>التخصص</label><select><option>اكسسوارات</option><option>أحذية</option><option>ملابس رجالي</option><option>ملابس حريمي</option><option>ملابس أطفال</option><option>جينز</option><option>ميلتون / هودي / ترنج</option></select>
+<label>عنوانك التفصيلي (للمدير بس)</label><input placeholder="عنوانك التفصيلي كله">
+<label>موقعك على الخريطة</label><input placeholder="لينك الموقع أو حدد من الخريطة">
+<label>رقم موبايلك</label><input id="rmob" placeholder="01xxxxxxxxx">
+<label>اسم المستخدم</label><input placeholder="username">
+<label>كلمة السر</label><input type="password" placeholder="password">
+<label>صورة اليافطة (للمحل إجباري)</label><input type="file">
+<button onclick="sendCode()">ابعتلي كود واتساب</button>
+<p id="codeMsg" class="small">الكود هيتبعت واتساب تلقائي من رقم المدير الأساسي، من على الكمبيوتر، من غير SMS.</p>
+<label>اكتب الكود اللي وصلك واتساب</label><input id="codeIn" placeholder="مثلا 123456">
+<button onclick="verify()">تأكيد الكود وتفعيل الحساب</button>
+<p id="regMsg"></p>
+</div>
+<div class="card"><h3>اربط صفحاتك</h3><input placeholder="رابط واتساب"><input placeholder="رابط تليجرام"><input placeholder="رابط انستجرام"><input placeholder="رابط فيسبوك"><button onclick="toast('اتربطت صفحاتك')">ربط صفحاتي</button> <button onclick="toast('اتنشر على الموقع وعلى صفحاتك')">نشر</button></div>
+</div>
+
+<div id="admin" class="hidden">
+<div class="card"><h3>لوحة المدير - دوس 3 مرات على اللوجو عشان تدخل</h3>
+<p class="small">هنا بس بتشوف كل البيانات التفصيلية: العنوان التفصيلي + الموقع + رقم التليفون لكل واحد.</p>
+<p><b>تنبيهات:</b> <span style="color:#ffcc00">ميعاد دفعة قرب - محل كذا</span> | <span style="color:#ff4444">متأخر - تاجر كذا</span> | <span style="color:#ff4444">منتج قرب يخلص - بنطلون جينز باقي 18 قطعة</span></p>
+<p><b>جدول الحسابات:</b> خد كام / باع كام / باقي عنده كام / عليه كام / دفع كام / باقي عليه كام / ميعاد الدفعة</p>
+<p><b>المخزون:</b> صنعت كام / باقي عندي كام / مين خد كام</p>
+<button onclick="toast('اتسجلت بضاعة آجل')">تسجيل بضاعة آجل</button> <button onclick="toast('اتسجلت دفعة')">تسجيل دفعة</button> <button onclick="toast('اتسجل بيع')">تسجيل بيع</button> <button onclick="toast('اتسجل إنتاج')">إضافة إنتاج</button> <button onclick="toast('اتعملت نسخة احتياطية')">اعمل نسخة احتياطية</button>
+<p><b>رقم الواتساب الأساسي:</b> <input placeholder="رقم الواتساب الأساسي اللي هيبعت الأكواد"></p>
+<p><b>الرد التلقائي من الكمبيوتر:</b></p>
+<button onclick="toast('الرد التلقائي على واتساب اشتغل')">شغل واتساب</button> <button onclick="toast('الرد التلقائي على ماسنجر اشتغل')">شغل ماسنجر</button> <button onclick="toast('الرد التلقائي على تليجرام اشتغل')">شغل تليجرام</button>
+<p class="small">رسايل اترد عليها النهارده تلقائيا: 12 رسالة</p>
+<p><b>حالة الموقع:</b> قاعدة البيانات: C:\Xman\database - الجداول: اتعملت - الربط: شغال</p>
+</div>
+</div>
+</main>
+<button class="assist" onclick="toast('انا المساعد الذكي - اختار: اطلب، حدد مكانك، أو سجل')">?</button>
+<div id="toast" class="toast hidden"></div>
+<script>
+let products=[{n:'بنطلون جينز شبابي - أسود',p:'سعر واحد ثابت',c:'أسود، رمادي، كحلي غامق، فاتح، سنو'},{n:'هودي ميلتون - كحلي',p:'سعر واحد ثابت',c:'5 ألوان'},{n:'ترنج ميلتون كامل',p:'سعر واحد ثابت',c:'5 ألوان'}];
+document.getElementById('products').innerHTML=products.map(x=>`<div class="card shop"><b>${x.n}</b><p>${x.c}</p><p class="price">${x.p}</p><p class="small">الناشر: مصنع X-Man - محافظة الغربية</p><button onclick="show('order')">اطلب دلوقتي</button></div>`).join('');
+function show(id){['home','location','order','sizes','register','admin'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0)}
+function toast(m){let t=document.getElementById('toast');t.textContent=m;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),2500)}
+function saveLoc(){let g=document.getElementById('gov').value,c=document.getElementById('city').value;document.getElementById('locMsg').textContent='اتحفظ مكانك: '+g+' - '+c;document.getElementById('shops').innerHTML='<b>محلات في مدينتك: '+c+'</b><br>1- محل النور - على بعد 1.2 كم - متوفر<br>2- محل المدينة - على بعد 2.5 كم - متوفر<br>3- محل الشباب - على بعد 3.8 كم<br><button onclick="toast(\'انت اخترت تستلم من محل النور\')">اختار محل النور</button>';toast('اتحفظ مكانك')}
+document.getElementById('pay').addEventListener('change',e=>{document.getElementById('shot').classList.toggle('hidden',e.target.value.includes('عند الاستلام'))});
+function doOrder(){if(!document.getElementById('cname').value||!document.getElementById('cmob').value){toast('اكتب اسمك وموبايلك الأول');return}document.getElementById('orderMsg').innerHTML='<b>تم تأكيد طلبك ✅</b><br>هنبعتلك رسالة واتساب بحالة الطلب. شكرا ليك!';toast('تم تأكيد طلبك')}
+let myCode='123456';
+function sendCode(){document.getElementById('codeMsg').textContent='الكود اتبعت واتساب تلقائي من رقم المدير على رقمك. الكود التجريبي: 123456';toast('الكود اتبعت واتساب')}
+function verify(){if(document.getElementById('codeIn').value==myCode){document.getElementById('regMsg').textContent='✅ الحساب اتفعل، تقدر تدخل دلوقتي';toast('الحساب اتفعل')}else{document.getElementById('regMsg').textContent='الكود غلط، جرب تاني';toast('الكود غلط')}}
+setInterval(()=>{document.getElementById('c1').textContent=12+Math.floor(Math.random()*5)},3000);
+// 3 clicks on logo to admin
+let clicks=0;document.querySelector('header h1').addEventListener('click',()=>{clicks++;if(clicks>=3){show('admin');clicks=0;toast('دخلت كمدير')}});
+</script>
+</body></html>
